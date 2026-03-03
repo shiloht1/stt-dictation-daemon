@@ -1,0 +1,14 @@
+[Unit]
+Description=Local STT Hotkey Client (Ctrl+Space)
+After=graphical-session.target stt-daemon.service
+Wants=graphical-session.target stt-daemon.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Desktop/stt-dictation-daemon
+ExecStart=%h/Desktop/stt-dictation-daemon/.venv/bin/python %h/Desktop/stt-dictation-daemon/hotkey_client.py --config %h/Desktop/stt-dictation-daemon/config.yaml
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

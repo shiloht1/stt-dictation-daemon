@@ -1,0 +1,18 @@
+[Unit]
+Description=Local STT Dictation Daemon
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Desktop/stt-dictation-daemon
+ExecStart=%h/Desktop/stt-dictation-daemon/.venv/bin/python %h/Desktop/stt-dictation-daemon/daemon.py --config %h/Desktop/stt-dictation-daemon/config.yaml
+Restart=on-failure
+RestartSec=2
+Environment=CUDA_VISIBLE_DEVICES=0
+Environment=OMP_NUM_THREADS=4
+CPUAffinity=0 1 2 3
+MemoryMax=4G
+
+[Install]
+WantedBy=default.target
